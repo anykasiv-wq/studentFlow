@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "nt/EcAH+VpSbVliHKtXoIizOQf8CpqghkgMB1QaOJE4=",
+  "Source": "StudentFlow.Api",
+  "BasePath": "_content/StudentFlow.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

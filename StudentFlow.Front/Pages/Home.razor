@@ -1,0 +1,51 @@
+@page "/"
+@inject StudentApiClient Api
+@inject NavigationManager Nav
+
+<PageTitle>Обзор | StudentFlow</PageTitle>
+
+<div class="page-heading">
+    <div><div class="eyebrow">ГЛАВНАЯ</div><h1>Обзор контингента</h1><p>Сводная информация о студентах учебного заведения.</p></div>
+    <button class="btn-primary" @onclick="GoStudents">Перейти к студентам <span>→</span></button>
+</div>
+
+@if (students is null)
+{
+    <div class="loading">Загружаем данные…</div>
+}
+else
+{
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-top"><span>Всего студентов</span><span class="stat-icon blue">♙</span></div><div class="stat-value">@students.Count</div><div class="stat-note">Записей в базе данных</div></div>
+        <div class="stat-card"><div class="stat-top"><span>Обучаются</span><span class="stat-icon green">✓</span></div><div class="stat-value">@students.Count(s => s.Status == "Обучается")</div><div class="stat-note">Активный статус</div></div>
+        <div class="stat-card"><div class="stat-top"><span>Академический отпуск</span><span class="stat-icon amber">Ⅱ</span></div><div class="stat-value">@students.Count(s => s.Status == "Академический отпуск")</div><div class="stat-note">Временно приостановили обучение</div></div>
+        <div class="stat-card"><div class="stat-top"><span>Учебных групп</span><span class="stat-icon violet">▦</span></div><div class="stat-value">@students.Select(s => s.GroupName).Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().Count()</div><div class="stat-note">Уникальных групп</div></div>
+    </div>
+
+    <div class="section-heading"><div><h2>Недавно добавленные</h2><p>Последние записи в системе</p></div><a href="/students" class="text-link">Весь список <span>→</span></a></div>
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>СТУДЕНТ</th><th>НАПРАВЛЕНИЕ</th><th>ГРУППА</th><th>КУРС</th><th>СТАТУС</th></tr></thead>
+                <tbody>
+                    @foreach (var s in students.OrderByDescending(x => x.Id).Take(5))
+                    {
+                        <tr><td><div class="student-cell"><div class="avatar small">@Initial(s.FullName)</div><div><strong>@s.FullName</strong><small>@s.Email</small></div></div></td><td>@s.Specialty</td><td><span class="group-pill">@s.GroupName</span></td><td>@s.Course курс</td><td><span class="@StatusClass(s.Status)">@s.Status</span></td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@code {
+    private List<StudentModel>? students;
+    protected override async Task OnInitializedAsync()
+    {
+        try { students = await Api.GetStudentsAsync(); }
+        catch { students = new(); }
+    }
+    private void GoStudents() => Nav.NavigateTo("/students");
+    private static string Initial(string name) => string.IsNullOrWhiteSpace(name) ? "?" : name[..1].ToUpper();
+    private static string StatusClass(string status) => status == "Обучается" ? "status status-green" : status == "Академический отпуск" ? "status status-amber" : "status status-gray";
+}

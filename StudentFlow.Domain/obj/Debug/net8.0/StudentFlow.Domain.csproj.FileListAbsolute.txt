@@ -1,0 +1,11 @@
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\bin\Debug\net8.0\StudentFlow.Domain.deps.json
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\bin\Debug\net8.0\StudentFlow.Domain.dll
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\bin\Debug\net8.0\StudentFlow.Domain.pdb
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\StudentFlow.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\StudentFlow.Domain.AssemblyInfoInputs.cache
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\StudentFlow.Domain.AssemblyInfo.cs
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\StudentFlow.Domain.csproj.CoreCompileInputs.cache
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\StudentFlow.Domain.dll
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\refint\StudentFlow.Domain.dll
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\StudentFlow.Domain.pdb
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Domain\obj\Debug\net8.0\ref\StudentFlow.Domain.dll

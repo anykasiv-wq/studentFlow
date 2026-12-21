@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StudentFlow.Api/StudentFlow.Api.csproj" />
+  <Project Path="StudentFlow.Domain/StudentFlow.Domain.csproj" />
+  <Project Path="StudentFlow.Infrastructure/StudentFlow.Infrastructure.csproj" />
+  <Project Path="StudentFlow.Front/StudentFlow.Front.csproj" />
+</Solution>

@@ -1,0 +1,41 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\milan\\OneDrive\\Документы\\4 курс\\шабанов\\StudentFlow_проект\\StudentFlow\\StudentFlow.Front\\bin\\Debug\\net8.0\\wwwroot\\_framework\\blazor.webassembly.js",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js"
+    },
+    {
+      "Id": "C:\\Users\\milan\\OneDrive\\Документы\\4 курс\\шабанов\\StudentFlow_проект\\StudentFlow\\StudentFlow.Front\\obj\\Debug\\net8.0\\compressed\\9dfjv049m8.gz",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js.gz"
+    },
+    {
+      "Id": "C:\\Users\\milan\\OneDrive\\Документы\\4 курс\\шабанов\\StudentFlow_проект\\StudentFlow\\StudentFlow.Front\\wwwroot\\appsettings.json",
+      "PackagePath": "staticwebassets\\appsettings.json"
+    },
+    {
+      "Id": "C:\\Users\\milan\\OneDrive\\Документы\\4 курс\\шабанов\\StudentFlow_проект\\StudentFlow\\StudentFlow.Front\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Users\\milan\\OneDrive\\Документы\\4 курс\\шабанов\\StudentFlow_проект\\StudentFlow\\StudentFlow.Front\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.StudentFlow.Front.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.StudentFlow.Front.props",
+      "PackagePath": "build\\StudentFlow.Front.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.StudentFlow.Front.props",
+      "PackagePath": "buildMultiTargeting\\StudentFlow.Front.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.StudentFlow.Front.props",
+      "PackagePath": "buildTransitive\\StudentFlow.Front.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

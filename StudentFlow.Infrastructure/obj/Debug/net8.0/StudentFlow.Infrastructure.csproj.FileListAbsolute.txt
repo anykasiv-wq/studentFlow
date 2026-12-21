@@ -1,0 +1,17 @@
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\bin\Debug\net8.0\StudentFlow.Infrastructure.deps.json
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\bin\Debug\net8.0\StudentFlow.Infrastructure.runtimeconfig.json
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\bin\Debug\net8.0\StudentFlow.Infrastructure.dll
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\bin\Debug\net8.0\StudentFlow.Infrastructure.pdb
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\bin\Debug\net8.0\StudentFlow.Domain.dll
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\bin\Debug\net8.0\StudentFlow.Domain.pdb
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.AssemblyInfo.cs
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentF.FE18D5C5.Up2Date
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.dll
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\refint\StudentFlow.Infrastructure.dll
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.pdb
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\StudentFlow.Infrastructure.genruntimeconfig.cache
+C:\Users\milan\OneDrive\Документы\4 курс\шабанов\StudentFlow_проект\StudentFlow\StudentFlow.Infrastructure\obj\Debug\net8.0\ref\StudentFlow.Infrastructure.dll

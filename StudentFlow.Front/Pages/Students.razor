@@ -1,0 +1,174 @@
+@page "/students"
+@inject StudentApiClient Api
+
+<PageTitle>Студенты | StudentFlow</PageTitle>
+
+<div class="page-heading">
+    <div><div class="eyebrow">УЧЕБНАЯ ЧАСТЬ / БАЗА ДАННЫХ</div><h1>Студенты</h1><p>Управление личными данными и информацией об обучении.</p></div>
+    <button class="btn-primary" @onclick="OpenCreate"><span class="plus">＋</span> Добавить студента</button>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(error))
+{
+    <div class="alert-error">@error</div>
+}
+<div class="toolbar">
+    <div class="search-box"><span>⌕</span><input placeholder="Поиск по ФИО, группе, специальности..." @bind="search" @bind:event="oninput" @bind:after="Load" /></div>
+    <div class="result-count">Найдено: <strong>@(students?.Count ?? 0)</strong></div>
+</div>
+
+@if (students is null)
+{
+    <div class="loading">Загружаем список студентов…</div>
+}
+else if (students.Count == 0)
+{
+    <div class="empty-state"><div class="empty-icon">▤</div><h3>Студенты не найдены</h3><p>Измените поисковый запрос или добавьте новую запись.</p><button class="btn-primary" @onclick="OpenCreate">Добавить студента</button></div>
+}
+else
+{
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>СТУДЕНТ</th><th>КОНТАКТЫ</th><th>СПЕЦИАЛЬНОСТЬ</th><th>ГРУППА</th><th>КУРС</th><th>СТАТУС</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var s in students)
+                    {
+                        <tr>
+                            <td><div class="student-cell"><div class="avatar small">@Initial(s.FullName)</div><div><strong>@s.FullName</strong><small>№ @s.Id · поступил(а) @s.AdmissionDate.ToString("dd.MM.yyyy")</small></div></div></td>
+                            <td><div class="contact-cell">@s.Phone<small>@s.Email</small></div></td>
+                            <td>@s.Specialty</td>
+                            <td><span class="group-pill">@s.GroupName</span></td>
+                            <td>@s.Course</td>
+                            <td><span class="@StatusClass(s.Status)">@s.Status</span></td>
+                            <td><div class="actions"><button title="Редактировать" @onclick="() => OpenEdit(s)">✎</button><button title="Удалить" class="delete-action" @onclick="() => ConfirmDelete(s)">×</button></div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer">Показано записей: @students.Count</div>
+    </div>
+}
+
+@if (showForm)
+{
+    <div class="modal-backdrop" @onclick="CloseForm">
+        <div class="modal-card" @onclick:stopPropagation="true">
+            <div class="modal-head"><div><div class="eyebrow">КАРТОЧКА СТУДЕНТА</div><h2>@(editing ? "Редактирование записи" : "Новый студент")</h2><p>Заполните основную информацию и сведения об обучении.</p></div><button class="close-btn" @onclick="CloseForm">×</button></div>
+            <EditForm Model="form" OnValidSubmit="Save">
+                <DataAnnotationsValidator />
+                @if (!string.IsNullOrWhiteSpace(formError))
+                {
+                    <div class="alert-error">@formError</div>
+                }
+                <div class="form-section-title">ЛИЧНАЯ ИНФОРМАЦИЯ</div>
+                <div class="form-grid">
+                    <label class="field full">ФИО *<InputText @bind-Value="form.FullName" placeholder="Иванов Иван Иванович" /></label>
+                    <label class="field">Дата рождения<InputDate @bind-Value="form.BirthDate" /></label>
+                    <label class="field">Телефон<InputText @bind-Value="form.Phone" placeholder="+7 (___) ___-__-__" /></label>
+                    <label class="field">Электронная почта<InputText @bind-Value="form.Email" placeholder="student@mail.ru" /></label>
+                    <label class="field">Адрес проживания<InputText @bind-Value="form.Address" placeholder="Город, улица, дом" /></label>
+                    <label class="field">Предыдущее образование<InputSelect @bind-Value="form.PreviousEducation"><option>Среднее общее</option><option>Среднее профессиональное</option><option>Высшее</option><option>Другое</option></InputSelect></label>
+                    <label class="field">Учебное заведение<InputText @bind-Value="form.PreviousInstitution" placeholder="Название школы или колледжа" /></label>
+                </div>
+                <div class="form-section-title">СВЕДЕНИЯ ОБ ОБУЧЕНИИ</div>
+                <div class="form-grid">
+                    <label class="field">Факультет *<InputText @bind-Value="form.Faculty" /></label>
+                    <label class="field">Специальность *<InputText @bind-Value="form.Specialty" /></label>
+                    <label class="field">Учебная группа *<InputText @bind-Value="form.GroupName" /></label>
+                    <label class="field">Курс<InputSelect @bind-Value="form.Course"><option value="1">1 курс</option><option value="2">2 курс</option><option value="3">3 курс</option><option value="4">4 курс</option><option value="5">5 курс</option><option value="6">6 курс</option></InputSelect></label>
+                    <label class="field">Форма обучения<InputSelect @bind-Value="form.StudyForm"><option>Очная</option><option>Очно-заочная</option><option>Заочная</option></InputSelect></label>
+                    <label class="field">Дата поступления<InputDate @bind-Value="form.AdmissionDate" /></label>
+                    <label class="field">Статус<InputSelect @bind-Value="form.Status"><option>Обучается</option><option>Академический отпуск</option><option>Отчислен</option><option>Выпускник</option></InputSelect></label>
+                    <label class="field full">Дополнительная информация<InputTextArea @bind-Value="form.Notes" rows="2" /></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn-secondary" @onclick="CloseForm">Отмена</button><button type="submit" class="btn-primary" disabled="@saving">@(saving ? "Сохранение..." : "Сохранить запись")</button></div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@if (deleteTarget is not null)
+{
+    <div class="modal-backdrop" @onclick="() => deleteTarget = null">
+        <div class="confirm-card" @onclick:stopPropagation="true"><div class="confirm-icon">!</div><h2>Удалить студента?</h2><p>Запись «@deleteTarget.FullName» будет удалена из базы данных. Это действие нельзя отменить.</p><div class="modal-actions"><button class="btn-secondary" @onclick="() => deleteTarget = null">Отмена</button><button class="btn-danger" @onclick="Delete">Удалить</button></div></div>
+    </div>
+}
+
+@code {
+    private List<StudentModel>? students;
+    private StudentModel form = new();
+    private StudentModel? deleteTarget;
+    private bool showForm, editing, saving;
+    private string search = "";
+    private string? error;
+    private string? formError;
+
+    protected override async Task OnInitializedAsync() => await Load();
+
+    private async Task Load()
+    {
+        try { students = await Api.GetStudentsAsync(search); error = null; }
+        catch (Exception ex) { error = "Не удалось получить данные API. Проверьте, запущен ли проект StudentFlow.Api. " + ex.Message; students = new(); }
+    }
+
+    private void OpenCreate()
+    {
+        formError = null;
+        editing = false;
+        form = new StudentModel { AdmissionDate = DateTime.Today, Course = 1, StudyForm = "Очная", Status = "Обучается", PreviousEducation = "Среднее общее" };
+        showForm = true;
+    }
+
+    private void OpenEdit(StudentModel student)
+    {
+        formError = null;
+        editing = true;
+        form = new StudentModel {
+            Id = student.Id, FullName = student.FullName, BirthDate = student.BirthDate,
+            Phone = student.Phone, Email = student.Email, Address = student.Address,
+            PreviousEducation = student.PreviousEducation, PreviousInstitution = student.PreviousInstitution,
+            Faculty = student.Faculty, Specialty = student.Specialty, GroupName = student.GroupName,
+            Course = student.Course, StudyForm = student.StudyForm, AdmissionDate = student.AdmissionDate,
+            Status = student.Status, Notes = student.Notes
+        };
+        showForm = true;
+    }
+
+    private void CloseForm() => showForm = false;
+
+    private async Task Save()
+    {
+        formError = null;
+        if (string.IsNullOrWhiteSpace(form.FullName) || string.IsNullOrWhiteSpace(form.Faculty) ||
+            string.IsNullOrWhiteSpace(form.Specialty) || string.IsNullOrWhiteSpace(form.GroupName))
+        {
+            formError = "Заполните ФИО, факультет, специальность и группу.";
+            return;
+        }
+
+        saving = true;
+        try
+        {
+            if (editing) await Api.UpdateAsync(form);
+            else await Api.CreateAsync(form);
+            showForm = false;
+            await Load();
+        }
+        catch (Exception ex) { formError = "Не удалось сохранить запись: " + ex.Message; }
+        finally { saving = false; }
+    }
+
+    private void ConfirmDelete(StudentModel student) => deleteTarget = student;
+
+    private async Task Delete()
+    {
+        if (deleteTarget is null) return;
+        try { await Api.DeleteAsync(deleteTarget.Id); deleteTarget = null; await Load(); }
+        catch (Exception ex) { error = "Не удалось удалить запись: " + ex.Message; }
+    }
+
+    private static string Initial(string name) => string.IsNullOrWhiteSpace(name) ? "?" : name[..1].ToUpper();
+    private static string StatusClass(string status) => status == "Обучается" ? "status status-green" : status == "Академический отпуск" ? "status status-amber" : "status status-gray";
+}

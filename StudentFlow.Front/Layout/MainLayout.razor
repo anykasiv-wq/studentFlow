@@ -1,0 +1,39 @@
+@inherits LayoutComponentBase
+
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">S</div>
+            <div><strong>studentflow</strong><small>УЧЕБНЫЙ КАБИНЕТ</small></div>
+        </div>
+        <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+        <NavLink href="/" Match="NavLinkMatch.All" class="nav-link">
+            <span class="nav-icon">⌂</span> Обзор
+        </NavLink>
+        <NavLink href="/students" class="nav-link">
+            <span class="nav-icon">▤</span> Студенты
+        </NavLink>
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <strong>Нужна помощь?</strong>
+                <p>Раздел управления учебными данными</p>
+            </div>
+            <div class="user-mini">
+                <div class="avatar">А</div>
+                <div><strong>Администратор</strong><small>Учебная часть</small></div>
+                <span class="dots">•••</span>
+            </div>
+        </div>
+    </aside>
+    <main class="main-area">
+        <header class="topbar">
+            <div><span class="crumb">Панель управления</span><span class="crumb-sep">/</span><strong>Контингент</strong></div>
+            <div class="topbar-right"><span class="live-dot"></span> Система активна <div class="top-avatar">А</div></div>
+        </header>
+        <section class="content-area">
+            @Body
+        </section>
+        <footer class="footer">StudentFlow <span>·</span> Модуль управления контингентом студентов</footer>
+    </main>
+</div>
